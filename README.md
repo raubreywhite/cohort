@@ -1,7 +1,5 @@
 # cohort <a href="https://www.rwhite.no/cohort/"><img src="man/figures/logo.png" align="right" width="120" /></a>
 
-[![CRAN status](https://www.r-pkg.org/badges/version/cohort)](https://cran.r-project.org/package=cohort)
-
 `cohort` is a small R package that builds analytic cohorts with full
 provenance:
 
@@ -15,11 +13,7 @@ produces analytic data tables that downstream code consumes.
 ## Installation
 
 ```r
-# CRAN (when published)
-install.packages("cohort")
-
-# Development version
-remotes::install_github("raubreywhite/cohort")
+pak::pak("raubreywhite/cohort")
 ```
 
 ## Quick example

@@ -11,11 +11,10 @@ jobs:
   r-package:
     permissions:
       contents: write
-    uses: raubreywhite/rwtemplate/.github/workflows/r-package.yml@04e5cacf3cc2de9cb71a00caf3d1346aa668c997
+    uses: raubreywhite/rwtemplate/.github/workflows/r-package.yml@main
     with:
-      # cyclocomp_linter: the R6Class() call is one expression, so its
-      # complexity is the sum over all methods. Splitting the class is a
-      # separate change.
+      # cyclocomp_linter: $exclude_and_track() has complexity 18. A split of
+      # it is a separate change.
       # undesirable_function_linter: the cache file format is RDS, so
       # $new() reads it with readRDS() and $save() writes it with saveRDS().
       # A change to qs2 invalidates every existing cache file.

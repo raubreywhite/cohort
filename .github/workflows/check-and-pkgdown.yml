@@ -13,11 +13,8 @@ jobs:
       contents: write
     uses: raubreywhite/rwtemplate/.github/workflows/r-package.yml@main
     with:
-      # cyclocomp_linter: $exclude_and_track() has complexity 18. A split of
-      # it is a separate change.
       # undesirable_function_linter: the cache file format is RDS, so
       # $new() reads it with readRDS() and $save() writes it with saveRDS().
       # A change to qs2 invalidates every existing cache file.
       lint-allowlist: |
-        R/cohort_pipeline.R:cyclocomp_linter
         R/cohort_pipeline.R:undesirable_function_linter

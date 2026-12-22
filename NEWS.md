@@ -1,3 +1,7 @@
+# Version 2026.12.22
+
+- `$exclude_and_track()` became shorter, so the lint gate needs no complexity exemption. A predicate can no longer see the internal variables `branch`, `node`, `cursor`, `cached` and `step_num` of the method. A variable of yours with one of these names is now used instead.
+
 # Version 2026.11.18
 
 - No change in behaviour: the code now passes the shared lint gate. One message changes: the `CohortPipeline$new()` warning for a `dt` that does not match the cache no longer starts with `In initialize(...) :`.

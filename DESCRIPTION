@@ -1,6 +1,6 @@
 Package: cohort
 Title: Build Analytic Cohorts with Full Provenance
-Version: 2026.11.18
+Version: 2026.12.22
 Authors@R:
     c(
       person(
@@ -35,4 +35,4 @@ Suggests:
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

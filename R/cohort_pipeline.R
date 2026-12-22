@@ -360,38 +360,7 @@ CohortPipeline <- R6::R6Class(
         return(invisible(self))
       }
 
-      expr_parsed <- parse(text = expr_str)[[1L]]
-      mask <- tryCatch(
-        private$base_dt[included_idx, eval(expr_parsed)],
-        error = function(e) {
-          stop(
-            sprintf("exclude_and_track '%s': %s", reason, e$message),
-            call. = FALSE
-          )
-        }
-      )
-      if (!is.logical(mask) || !is.null(dim(mask))) {
-        stop(
-          sprintf(
-            "exclude_and_track '%s': predicate must return a logical vector, not %s.",
-            reason,
-            class(mask)[1L]
-          ),
-          call. = FALSE
-        )
-      }
-      if (length(mask) != length(included_idx)) {
-        stop(
-          sprintf(
-            "exclude_and_track '%s': predicate returned length %d, expected %d.",
-            reason,
-            length(mask),
-            length(included_idx)
-          ),
-          call. = FALSE
-        )
-      }
-      mask[is.na(mask)] <- FALSE
+      mask <- private$.exclusion_mask(included_idx, reason, expr_str)
       exclude_idx <- included_idx[mask]
       if (length(exclude_idx) > 0L) {
         node$status[exclude_idx] <- step_num
@@ -874,6 +843,45 @@ CohortPipeline <- R6::R6Class(
         private$nodes[[n]] <- NULL
       }
       return(invisible(NULL))
+    },
+
+    # Evaluate one exclusion predicate on the included rows of the base table.
+    # TRUE marks a row to exclude, and NA becomes FALSE. The predicate can see
+    # the local names of this method, so add no name that a script could use.
+    .exclusion_mask = function(included_idx, reason, expr_str) {
+      expr_parsed <- parse(text = expr_str)[[1L]]
+      mask <- tryCatch(
+        private$base_dt[included_idx, eval(expr_parsed)],
+        error = function(e) {
+          stop(
+            sprintf("exclude_and_track '%s': %s", reason, e$message),
+            call. = FALSE
+          )
+        }
+      )
+      if (!is.logical(mask) || !is.null(dim(mask))) {
+        stop(
+          sprintf(
+            "exclude_and_track '%s': predicate must return a logical vector, not %s.",
+            reason,
+            class(mask)[1L]
+          ),
+          call. = FALSE
+        )
+      }
+      if (length(mask) != length(included_idx)) {
+        stop(
+          sprintf(
+            "exclude_and_track '%s': predicate returned length %d, expected %d.",
+            reason,
+            length(mask),
+            length(included_idx)
+          ),
+          call. = FALSE
+        )
+      }
+      mask[is.na(mask)] <- FALSE
+      return(mask)
     },
 
     # Truncate `branch`'s log at absolute index `cursor`, replay the kept

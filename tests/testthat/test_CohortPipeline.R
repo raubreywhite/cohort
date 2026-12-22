@@ -238,7 +238,7 @@ test_that("exclude_and_track rejects non-logical predicate results", {
 })
 
 test_that("cache_file: warm replay preserves state, divergent ops recompute", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
 
   # Cold run.
@@ -282,7 +282,7 @@ test_that("cache_file: warm replay preserves state, divergent ops recompute", {
 })
 
 test_that("cache_file: changed exclusion expr_str triggers re-execution + cascade", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
 
   cp <- CohortPipeline$new(make_test_dt(), cache_file = cache)
@@ -304,7 +304,7 @@ test_that("cache_file: changed exclusion expr_str triggers re-execution + cascad
 })
 
 test_that("cache_file: changed argset re-runs the artifact fn", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
 
   cp <- CohortPipeline$new(make_test_dt(), cache_file = cache)
@@ -355,9 +355,9 @@ test_that("save errors when no cache_file is set", {
 })
 
 test_that("cache_file: version mismatch errors loudly", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
-  saveRDS(
+  qs2::qs_save(
     list(
       cache_version = 999L,
       base_dt = NULL,
@@ -370,7 +370,7 @@ test_that("cache_file: version mismatch errors loudly", {
 })
 
 test_that("cache_file: dt content change is detected and rebuilds", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
 
   cp <- CohortPipeline$new(make_test_dt(), cache_file = cache)
@@ -389,7 +389,7 @@ test_that("cache_file: dt content change is detected and rebuilds", {
 })
 
 test_that("cache_file: a non-root cohort changing a later own exclusion drops the stale step", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
   d <- data.table(
     id = 1:6,
@@ -418,7 +418,7 @@ test_that("cache_file: a non-root cohort changing a later own exclusion drops th
 })
 
 test_that("cache_file: reordering new_cohort before a parent exclusion errors", {
-  cache <- tempfile(fileext = ".rds")
+  cache <- tempfile(fileext = ".qs2")
   on.exit(unlink(cache), add = TRUE)
   d <- data.table(id = 1:6, age = c(10, 20, 30, 40, 50, 60))
 

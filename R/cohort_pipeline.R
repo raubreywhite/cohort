@@ -109,6 +109,7 @@
 #' @import data.table
 #' @import R6
 #' @importFrom digest digest
+#' @importFrom qs2 qs_read qs_save
 #' @export
 CohortPipeline <- R6::R6Class(
   "CohortPipeline",
@@ -146,7 +147,7 @@ CohortPipeline <- R6::R6Class(
       value <- NULL
 
       if (!is.null(cache_file) && file.exists(cache_file)) {
-        snap <- readRDS(cache_file)
+        snap <- qs2::qs_read(cache_file)
         if (!identical(snap$cache_version, .COHORT_CACHE_VERSION)) {
           stop(
             "CohortPipeline: cache file '",
@@ -731,14 +732,14 @@ CohortPipeline <- R6::R6Class(
         )
       }
       dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
-      saveRDS(
+      qs2::qs_save(
         list(
           cache_version = .COHORT_CACHE_VERSION,
           base_dt = private$base_dt,
           base_dt_hash = private$base_dt_hash,
           nodes = private$nodes
         ),
-        file = path
+        path
       )
       return(invisible(self))
     },

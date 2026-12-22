@@ -4,3 +4,7 @@ export(CohortPipeline)
 import(R6)
 import(data.table)
 importFrom(digest,digest)
+importFrom(qs2,
+  qs_read,
+  qs_save
+)

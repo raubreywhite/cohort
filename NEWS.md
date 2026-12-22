@@ -1,3 +1,7 @@
+# Version 2026.12.23
+
+- `CohortPipeline` writes and reads its `cache_file` with qs2, not RDS. A cache file from an earlier version cannot be read: delete it, and the next run builds it again.
+
 # Version 2026.12.22
 
 - `$exclude_and_track()` became shorter, so the lint gate needs no complexity exemption. A predicate can no longer see the internal variables `branch`, `node`, `cursor`, `cached` and `step_num` of the method. A variable of yours with one of these names is now used instead.

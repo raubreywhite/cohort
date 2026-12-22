@@ -42,7 +42,7 @@ d <- data.table(
 ```{r}
 cp <- CohortPipeline$new(
   d,
-  cache_file = file.path(tempdir(), "cohort_cache.rds"),
+  cache_file = file.path(tempdir(), "cohort_cache.qs2"),
   label      = "Eligible patients"
 )
 on.exit(cp$save(), add = TRUE)

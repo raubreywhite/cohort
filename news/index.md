@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 2026.12.23
+
+- `CohortPipeline` writes and reads its `cache_file` with qs2, not RDS.
+  A cache file from an earlier version cannot be read: delete it, and
+  the next run builds it again.
+
 ## Version 2026.12.22
 
 - `$exclude_and_track()` became shorter, so the lint gate needs no

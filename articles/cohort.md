@@ -11,7 +11,7 @@ We start with a small simulated dataset.
 
 ``` r
 library(cohort)
-#> cohort 2026.12.22
+#> cohort 2026.12.23
 #> https://www.rwhite.no/cohort/
 library(data.table)
 #> 
@@ -35,7 +35,7 @@ d <- data.table(
 ``` r
 cp <- CohortPipeline$new(
   d,
-  cache_file = file.path(tempdir(), "cohort_cache.rds"),
+  cache_file = file.path(tempdir(), "cohort_cache.qs2"),
   label      = "Eligible patients"
 )
 on.exit(cp$save(), add = TRUE)

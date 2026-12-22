@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">cohort</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.11.18</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2026.12.22</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,11 @@
       <small>Source: <a href="https://github.com/raubreywhite/cohort/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="2026.12.22" id="version-20261222">Version 2026.12.22<a class="anchor" aria-label="anchor" href="#version-20261222"></a></h2>
+<ul><li>
+<code>$exclude_and_track()</code> became shorter, so the lint gate needs no complexity exemption. A predicate can no longer see the internal variables <code>branch</code>, <code>node</code>, <code>cursor</code>, <code>cached</code> and <code>step_num</code> of the method. A variable of yours with one of these names is now used instead.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2026.11.18" id="version-20261118">Version 2026.11.18<a class="anchor" aria-label="anchor" href="#version-20261118"></a></h2>
 <ul><li>No change in behaviour: the code now passes the shared lint gate. One message changes: the <code>CohortPipeline$new()</code> warning for a <code>dt</code> that does not match the cache no longer starts with <code>In initialize(...) :</code>.</li>

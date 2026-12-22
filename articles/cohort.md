@@ -11,7 +11,7 @@ We start with a small simulated dataset.
 
 ``` r
 library(cohort)
-#> cohort 2026.11.18
+#> cohort 2026.12.22
 #> https://www.rwhite.no/cohort/
 library(data.table)
 #> 

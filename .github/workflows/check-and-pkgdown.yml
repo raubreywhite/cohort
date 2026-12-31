@@ -11,4 +11,4 @@ jobs:
   r-package:
     permissions:
       contents: write
-    uses: raubreywhite/rwtemplate/.github/workflows/r-package.yml@main
+    uses: raubreywhite/checkit/.github/workflows/r-package.yml@shared-workflow
